@@ -207,6 +207,7 @@ let mouthX,
   lastY = 0,
   lastTouch = 0;
 function resize() {
+  const firstLayout = unit === undefined;
   W = stage.clientWidth;
   H = stage.clientHeight;
   unit = story.offsetHeight / marks[4];
@@ -220,7 +221,7 @@ function resize() {
   g.setTransform(D, 0, 0, D, 0, 0);
   coverBottom = panels[0].offsetTop + panels[0].offsetHeight / 2;
   scrollUpdate();
-  progress = target;
+  if (firstLayout) progress = target;
 }
 function go(pos) {
   if (dialog.open) dialog.close();
@@ -228,7 +229,7 @@ function go(pos) {
 }
 function scrollUpdate() {
   target = Math.max(0, scrollY / unit);
-  if (reduced || target > marks[4] - 1 || abs(progress - target) > 2) progress = target;
+  if (reduced) progress = target;
   if (!raf) raf = requestAnimationFrame(frame);
 }
 function setMotion(value) {
@@ -290,6 +291,7 @@ document.addEventListener("keydown", (e) => {
 });
 function updateAct(i) {
   if (current === i) return;
+  if (pull) release({ type: "actchange" });
   if (i === 4) document.body.classList.remove("custom");
   if (current >= 0 && i !== 4) sound.note([2, 4, 5, 7][i], 2.2, 0.12);
   current = i;
@@ -358,6 +360,7 @@ function release(e) {
   pull = null;
   grabbing = false;
   if (e.type === "pointerup" && current === held.act) {
+    spring = clamp(e.clientY - held.y, -maxPull(), maxPull());
     const power = clamp(abs(spring) / maxPull());
     if (power > 0.06) {
       sound.string(pluckedX, 0.28 + 0.72 * power);
@@ -495,10 +498,12 @@ document.addEventListener("pointerout", (e) => {
     mx = my = 0;
   }
 });
+stage.addEventListener("lostpointercapture", release);
 addEventListener("scroll", scrollUpdate, { passive: true });
 addEventListener("resize", resize);
 document.addEventListener("visibilitychange", () => {
-  if (!document.hidden) scrollUpdate();
+  if (document.hidden) release({ type: "hidden" });
+  else scrollUpdate();
 });
 
 function layer(el, opacity, x, y, scale = 1) {
@@ -518,11 +523,11 @@ function film(p, dt) {
   }
   const zoom = ease(0.13, 1.18, p),
     verse = ease(1.48, 2.32, p);
-  const a = 1 - ease(0.1, 0.68, p),
-    b = ease(0.66, 1.12, p) * (1 - ease(1.52, 2.06, p));
-  const c = ease(1.91, 2.32, p) * (1 - ease(4.5, 4.97, p));
+  const a = 1 - ease(0.13, 0.71, p),
+    b = ease(0.58, 1.08, p) * (1 - ease(1.53, 2.1, p));
+  const c = ease(1.83, 2.32, p) * (1 - ease(4.5, 4.97, p));
   const d = ease(5.48, 5.86, p) * (1 - ease(7.85, 8.48, p));
-  const finish = ease(8.43, 9.1, p);
+  const finish = ease(8.35, 9.13, p);
   updateAct(target >= 9.98 ? 4 : p < 0.66 ? 0 : p < 1.97 ? 1 : p < 4.76 ? 2 : 3);
   invitation.style.opacity = finish;
   invitation.style.visibility = finish > 0 ? "visible" : "hidden";
@@ -899,29 +904,37 @@ function poetry(p, amount, departure) {
 function frame(now) {
   raf = 0;
   if (document.hidden) return;
-  const dt = clamp((now - prev) / 16.667, 0.2, 2);
+  const elapsed = now - prev;
+  const dt = Math.min(elapsed / 16.667, 2);
   prev = now;
   if (!reduced) time += dt / 60;
-  progress = lerp(progress, target, reduced ? 1 : 1 - (touchScreen.matches ? 0.55 : 0.81) ** dt);
+  // Catch up quickly on long moves, with a gentler ease on small scroll steps.
+  const gap = abs(target - progress);
+  const settleTime = lerp(touchScreen.matches ? 38 : 65, 26, ease(0.12, 1.65, gap));
+  const cameraDelta = Math.min(elapsed, 90);
+  progress = lerp(progress, target, reduced ? 1 : 1 - exp(-cameraDelta / settleTime));
   if (abs(target - progress) < 0.0008) progress = target;
   if (target > marks[4] - 0.01) {
     updateAct(4);
     document.body.classList.remove("custom", "light");
     return;
   }
-  px = lerp(px, mx, 0.09 * dt);
-  py = lerp(py, my, 0.09 * dt);
+  px = lerp(px, mx, 1 - 0.91 ** dt);
+  py = lerp(py, my, 1 - 0.91 ** dt);
   boost *= 0.962 ** dt;
   const desired = clamp(
     (reduced ? 0 : 0.19 + 0.14 * sin(time * 2.7) + 0.043 * sin(time * 13)) + (hot ? 0.61 : boost * 0.69),
   );
-  velocity += (desired - opening) * 0.061 * dt;
-  velocity *= 0.77 ** dt;
-  opening += velocity * dt;
-  if (!grabbing) {
-    speed -= spring * 0.085 * dt;
-    speed *= 0.905 ** dt;
-    spring += speed * dt;
+  // Subdivide slow frames so a dropped frame doesn't kick the spring or jaw.
+  const steps = Math.max(1, Math.ceil(dt * 2));
+  const step = dt / steps;
+  for (let i = 0; i < steps; i++) {
+    velocity = (velocity + (desired - opening) * 0.061 * step) * 0.77 ** step;
+    opening += velocity * step;
+    if (!grabbing) {
+      speed = (speed - spring * 0.085 * step) * 0.89 ** step;
+      spring += speed * step;
+    }
   }
   film(progress, dt);
   if (

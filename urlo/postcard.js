@@ -187,11 +187,15 @@
   function pulse(beat) {
     beatCtx.clearRect(0, 0, 1800, 250);
     if (!beat || !waveY) return;
-    const pos = (beat.index + 0.5) / beat.total;
+    const last = beat.index === beat.total - 1;
+    const advance = reduced || last ? 0 : beat.phase;
+    const pos = clamp((beat.index + 0.5 + advance) / beat.total);
     const x = 115 + pos * 1570;
-    const index = Math.min(1120, Math.round(pos * 1121));
-    const energy = reduced ? 0.42 : Math.exp(-beat.phase * 3.1);
-    const y = waveY[index] - 192;
+    const sample = pos * (waveY.length - 1);
+    const index = Math.floor(sample);
+    const center = lerp(waveY[index], waveY[Math.min(index + 1, waveY.length - 1)], sample - index);
+    const energy = reduced ? 0.42 : ease(0, 0.12, beat.phase) * Math.exp(-beat.phase * 3.1);
+    const y = center - 192;
     const glow = beatCtx.createRadialGradient(x, y, 0, x, y, 66 + energy * 60);
     glow.addColorStop(0, "#fff9cf");
     glow.addColorStop(0.18, "#c29b40cc");
@@ -202,13 +206,16 @@
     for (let i = Math.max(0, index - 120); i <= Math.min(1120, index + 120); i++) {
       const delta = (i - index) / 120;
       const weight = (1 - delta * delta) ** 2;
-      beatCtx.lineTo(115 + (i / 1121) * 1570, waveY[i] - 192 + (waveY[i] - 317) * energy * weight * 0.18);
+      beatCtx.lineTo(
+        115 + (i / (waveY.length - 1)) * 1570,
+        waveY[i] - 192 + (waveY[i] - 317) * energy * weight * 0.18,
+      );
     }
     beatCtx.strokeStyle = accent;
     beatCtx.lineWidth = 4 + energy * 6;
     beatCtx.stroke();
     beatCtx.beginPath();
-    beatCtx.arc(x, y + (waveY[index] - 317) * energy * 0.18, 10 + energy * 15, 0, 2 * PI);
+    beatCtx.arc(x, y + (center - 317) * energy * 0.18, 10 + energy * 15, 0, 2 * PI);
     beatCtx.fillStyle = accent;
     beatCtx.fill();
     beatCtx.strokeStyle = "#fff9ed";
