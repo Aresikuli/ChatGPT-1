@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#eae7e1" />
+    <title>L’urlo di una generazione — Concorso di scrittura poetica</title>
+    <meta
+      name="description"
+      content="Alla ricerca di una voce nel rumore del mondo. Il concorso di scrittura poetica del Liceo Regina Maria Adelaide, A.S. 2026/2027."
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23b31919' d='M0 32h17l5-16 7 28L36 0l6 40 4-9h18v3H48L41 55 36 22 29 64 21 29 19 35H0z'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <a class="skip" href="#concorso">Vai al concorso e al laboratorio</a>
+    <div class="paper" aria-hidden="true"></div>
+    <header>
+      <button
+        class="brand"
+        data-go="0"
+        aria-label="Liceo Regina Maria Adelaide, Commissione Cultura. Torna all’inizio"
+      >
+        <svg
+          viewBox="0 0 52 46"
+          aria-hidden="true"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linejoin="round"
+        >
+          <path
+            d="M26 40Q16 32 2 34V10L6 11M26 40Q36 32 50 34V10L46 11M26 40Q16 29 7 30V6Q19 9 26 19Q33 9 45 6V30Q36 29 26 40Z"
+          />
+          <path
+            d="M12 12Q18 14 23 22V31Q18 24 12 23ZM40 12Q34 14 29 22V31Q34 24 40 23Z"
+            stroke="none"
+            fill="currentColor"
+          />
+          <path d="M26 14V2M22 13V6M30 13V6M18 10V8M34 10V8" />
+        </svg>
+        <span>Liceo Regina Maria Adelaide<small>Commissione Cultura</small></span>
+      </button>
+      <div class="tools">
+        <button id="sound" aria-pressed="false" aria-label="Attiva il suono">
+          <span class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          <span>Suono <b>off</b></span>
+        </button>
+        <button id="index" aria-haspopup="dialog" aria-controls="contents">
+          <span>Indice</span
+          ><svg width="28" height="22" aria-hidden="true" viewBox="0 0 28 22">
+            <path d="M1 7H27M1 15H27" stroke="currentColor" stroke-width="1.5" />
+          </svg>
+        </button>
+      </div>
+    </header>
+    <nav id="rail" aria-label="Navigazione dei cinque atti">
+      <button data-go="0" aria-label="Atto I, La locandina" aria-current="step">I</button>
+      <button data-go="1" aria-label="Atto II, Il respiro">II</button>
+      <button data-go="2" aria-label="Atto III, La linea della voce">III</button>
+      <button data-go="3" aria-label="Atto IV, Il volo">IV</button>
+      <button data-go="4" aria-label="Atto V, Concorso e laboratorio">V</button>
+    </nav>
+    <dialog id="contents" aria-labelledby="indexTitle">
+      <div class="menuHead">
+        <h2 id="indexTitle" class="label">Indice degli atti</h2>
+        <button id="close" aria-label="Chiudi indice" autofocus>×</button>
+      </div>
+      <nav aria-label="Indice">
+        <button data-go="0"><small>I</small>La locandina</button>
+        <button data-go="1"><small>II</small>Il respiro</button>
+        <button data-go="2"><small>III</small>La linea della voce</button>
+        <button data-go="3"><small>IV</small>Il volo</button>
+        <button data-go="4"><small>V</small>Concorso e laboratorio</button>
+      </nav>
+      <button id="motion" class="label" aria-pressed="false">Riduci animazioni</button>
+      <p>Commissione Cultura · A.S. 2026/2027</p>
+    </dialog>
+    <main>
+      <div id="story">
+        <div id="stage">
+          <div id="visuals" aria-hidden="true">
+            <img id="city" data-img="folla-urbana" alt="" />
+            <div id="face">
+              <img id="portrait" data-img="volto-oro" alt="" /><canvas
+                id="lips"
+                width="160"
+                height="106"
+              ></canvas>
+            </div>
+            <div id="halo"></div>
+            <canvas id="ink"></canvas>
+            <img id="flower" data-img="fiore-manoscritto" alt="" />
+          </div>
+          <section id="cover" class="panel">
+            <p class="label">Concorso di scrittura poetica</p>
+            <h1>
+              <span class="urlo">L’URLO</span> <span class="middle">DI UNA</span>
+              <span class="generation">GENERAZIONE</span>
+            </h1>
+            <p class="tagline">Alla ricerca di una voce nel rumore del mondo</p>
+          </section>
+          <section id="breath" class="panel" inert>
+            <p class="label">Atto II <span></span> Il respiro</p>
+            <h2>Prima del suono,<br />c’è <em>il respiro.</em></h2>
+            <p class="body">
+              Nel frastuono della città, le labbra si schiudono. Sono pronte a dire ciò che ancora non ha
+              nome.
+            </p>
+            <button class="hint" id="breathe">Sfiora le labbra</button>
+          </section>
+          <section id="verse" class="panel" inert>
+            <p class="label">Atto III <span></span> La linea della voce</p>
+            <h2 id="poet"></h2>
+            <p id="work"></p>
+            <p class="sr" id="quotation" aria-live="polite"></p>
+            <div id="poemControls">
+              <button class="hint" id="pluck">Pizzica il filo rosso</button>
+              <div id="phrases" aria-label="Versi dei poeti"></div>
+            </div>
+          </section>
+          <section id="world" class="panel" inert>
+            <h2 class="label">Atto IV <span></span> Il volo</h2>
+            <p class="sr">
+              Dalla parola voce si stacca una rondine cremisi. Scende fra i passanti e risale nel cielo.
+            </p>
+          </section>
+          <div id="invitation" inert>
+            <p>Tutti hanno una storia e una poesia da scrivere.</p>
+            <h2>Tu cos’hai <em>da raccontare?</em></h2>
+            <button type="button" class="hint" id="write">Scrivi la tua poesia</button>
+          </div>
+          <button id="next">
+            <span
+              ><svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.3"
+                aria-hidden="true"
+              >
+                <path d="M12 2V21M4 13L12 21L20 13" /></svg></span
+            ><b>Scorri per esplorare</b>
+          </button>
+        </div>
+      </div>
+      <section id="concorso" tabindex="-1">
+        <div class="wrap">
+          <div class="intro">
+            <p class="label">Atto V · Laboratorio poetico</p>
+            <h2>Da’ voce <em>al tuo urlo</em></h2>
+            <p>Partecipa con un testo poetico originale</p>
+          </div>
+          <article>
+            <div class="details">
+              <p class="label">Il concorso</p>
+              <h3>L’urlo di una <em>generazione</em></h3>
+              <p>«Alla ricerca di una voce nel rumore del mondo»</p>
+              <p>
+                Un invito a tutte le studentesse e a tutti gli studenti del Liceo Regina Maria Adelaide a
+                dare forma al desiderio, alla protesta e alla ricerca della propria identità.
+              </p>
+              <details open>
+                <summary>Testo e consegna</summary>
+                <p>
+                  Scrivi una poesia originale e inedita in versi liberi o metrici. Puoi usare l’italiano o
+                  più lingue, con traduzione. Per il regolamento, le scadenze e le modalità di invio
+                  rivolgiti alla <strong>Commissione Cultura</strong> del Liceo.
+                </p>
+              </details>
+              <details>
+                <summary>Premiazione</summary>
+                <p>
+                  I testi selezionati saranno letti in pubblico e pubblicati nell’antologia poetica
+                  d’Istituto 2026/2027.
+                </p>
+              </details>
+            </div>
+            <div class="studio">
+              <div class="desk">
+                <div class="editor">
+                  <div class="folio">
+                    <strong>Poesia</strong><button id="inspire">Suggerisci un tema</button>
+                  </div>
+                  <p id="prompt" aria-live="polite" hidden></p>
+                  <label for="titleText">Titolo <small>Facoltativo</small></label>
+                  <input id="titleText" maxlength="54" placeholder="Titolo della poesia" />
+                  <label for="poem">I tuoi versi <small id="count"></small></label>
+                  <textarea id="poem" rows="3" maxlength="360" placeholder="Scrivi qui i tuoi versi…">
+Nel rumore di mille passi
+cerco il filo rosso della mia voce,
+dove ogni sillaba diventa ala.</textarea
+                  >
+                  <label for="author">Firma <small>Facoltativa</small></label>
+                  <input id="author" maxlength="64" placeholder="Nome, pseudonimo o classe" />
+
+                  <div class="folio"><strong>Stile</strong><button id="surprise">Variazione</button></div>
+                  <div id="editions" role="group" aria-label="Edizione">
+                    <button data-art="0" aria-pressed="true">Avorio</button>
+                    <button data-art="1" aria-pressed="false">Notte</button>
+                    <button data-art="2" aria-pressed="false">Cremisi</button>
+                  </div>
+                  <div class="pair">
+                    <label
+                      >Carattere<select id="typeface">
+                        <option>Corsivo</option>
+                        <option>Bodoni</option>
+                        <option>Manrope</option>
+                      </select></label
+                    >
+                    <label
+                      >Allineamento<select id="alignment">
+                        <option value="center">Al centro</option>
+                        <option value="left">A sinistra</option>
+                        <option value="right">A destra</option>
+                      </select></label
+                    >
+                  </div>
+                </div>
+                <div class="proof">
+                  <div class="folio">
+                    <strong>Anteprima</strong><button id="enlarge">Ingrandisci</button>
+                  </div>
+                  <div class="mount">
+                    <div id="print">
+                      <canvas
+                        id="card"
+                        width="1800"
+                        height="1040"
+                        role="img"
+                        aria-label="Anteprima della cartolina poetica, 1800 per 1040 pixel"
+                      ></canvas>
+                      <canvas id="pulse" width="1800" height="250" aria-hidden="true"></canvas>
+                    </div>
+                  </div>
+                  <div class="caption">
+                    <label class="credits"><input type="checkbox" id="credits" />Crediti del concorso</label
+                    ><span>1800 × 1040 px</span>
+                  </div>
+                  <div class="actions">
+                    <button id="save">
+                      <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M12 2V16M6 10L12 16L18 10M3 16V21H21V16" /></svg
+                      >Scarica PNG
+                    </button>
+                    <button id="listen" aria-pressed="false" aria-controls="card">
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4V20L20 12Z" /></svg
+                      ><span>Ascolta i versi</span>
+                    </button>
+                  </div>
+                  <p role="status" id="status"></p>
+                  <p class="privacy">
+                    Il download salva la cartolina sul dispositivo. Per partecipare, consulta le modalità di
+                    consegna.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </article>
+          <footer>
+            <span>Liceo Regina Maria Adelaide · Commissione Cultura · A.S. 2026/2027</span
+            ><button data-go="0">Torna all’inizio ↑</button>
+          </footer>
+        </div>
+      </section>
+    </main>
+    <div id="cursor" aria-hidden="true"></div>
+    <dialog id="gallery" aria-label="Cartolina ingrandita">
+      <button id="shut">Chiudi</button><canvas width="1800" height="1040"></canvas>
+    </dialog>
+    <script src="audio.js"></script>
+    <script src="story.js"></script>
+    <script src="postcard.js"></script>
+  </body>
+</html>
