@@ -1669,3 +1669,5 @@ article {
 .proof:has(#delivery[open]) {
   position: static;
 }
+#delivery [hidden] { display: none; }
+#delivery a { color: var(--red); text-decoration: underline; }

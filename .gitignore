@@ -1,0 +1,17 @@
+.env*
+*.pem
+*.key
+*.eml
+*.mbox
+*.sqlite*
+*.db
+*.enc
+*.csv
+*.jsonl
+poesie*.json
+Poesie-*/
+__pycache__/
+.venv/
+analisi*.json
+archivio*.json
+cartolina-*.png

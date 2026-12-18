@@ -30,6 +30,7 @@
       const img = new Image();
       img.onload = () => {
         art.set(name, img);
+        if (art.size === editions.length) window.printArtReady = true;
         if (name === editions[edition][4]) compose();
       };
       img.src = window.embeddedArt[name];

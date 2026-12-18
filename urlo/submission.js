@@ -7,17 +7,29 @@
   const status = $("#deliveryStatus");
   const preview = $("#mailText");
   const campaign = "[URLO-2026-27]";
+  // Set only after the school approves the competition notice and opens submissions.
+  const noticeURL = "";
+  if (!noticeURL.startsWith("https://")) return;
+  $("#pendingNotice").hidden = true;
+  $("#schoolNotice a").href = noticeURL;
+  $("#schoolNotice").hidden = form.hidden = false;
   let suggestedName = "";
 
   function message() {
-    const title = $("#titleText").value.trim() || "Senza titolo";
+    const title = $("#titleText").value.trim();
     const name = student.value.trim();
     const group = schoolClass.value.trim().toUpperCase();
-    const subject = [campaign, group, title].join(" | ");
+    const subject = campaign + " Candidatura";
     const body = [
       "Nome: " + name,
       "Classe: " + group,
       "Titolo: " + title,
+      "Firma: " + $("#author").value.trim(),
+      "Edizione: " + $('#editions [aria-pressed="true"]').textContent.trim(),
+      "Carattere: " + $("#typeface").value,
+      "Allineamento: " + $("#alignment").value,
+      "Crediti: " + ($("#credits").checked ? "Si" : "No"),
+      "Modello: urlo-1",
       "",
       "Testo:",
       $("#poem").value.trim(),
@@ -37,44 +49,28 @@
     status.textContent = "";
   }
   $(".studio").addEventListener("input", update);
+  $(".studio").addEventListener("click", event => {
+    if (event.target.closest("[data-art], #surprise")) update();
+  });
   $("#delivery").addEventListener("toggle", update);
   update();
 
   function base64(text) {
     return btoa(Array.from(new TextEncoder().encode(text), (byte) => String.fromCharCode(byte)).join(""));
   }
-  function encodedSubject(subject) {
-    // Fold between Unicode characters, keeping each RFC 2047 word below 75 bytes.
-    return subject
-      .match(/.{1,11}/gu)
-      .map((part) => "=?UTF-8?B?" + base64(part) + "?=")
-      .join("\r\n ");
-  }
   function wrap(data) {
     return data.match(/.{1,76}/g).join("\r\n");
   }
   function downloadDraft(subject, body) {
-    const boundary = "urlo_2026_27";
-    const png = $("#card").toDataURL("image/png").split(",")[1];
     const data = [
       "X-Unsent: 1",
       "To: " + recipient,
-      "Subject: " + encodedSubject(subject),
+      "Subject: " + subject,
       "MIME-Version: 1.0",
-      'Content-Type: multipart/mixed; boundary="' + boundary + '"',
-      "",
-      "--" + boundary,
       "Content-Type: text/plain; charset=UTF-8",
       "Content-Transfer-Encoding: base64",
       "",
       wrap(base64(body.replaceAll("\n", "\r\n"))),
-      "--" + boundary,
-      'Content-Type: image/png; name="poesia.png"',
-      'Content-Disposition: attachment; filename="poesia.png"',
-      "Content-Transfer-Encoding: base64",
-      "",
-      wrap(png),
-      "--" + boundary + "--",
       "",
     ].join("\r\n");
     const link = document.createElement("a");
@@ -85,7 +81,7 @@
     link.remove();
     setTimeout(() => URL.revokeObjectURL(link.href), 60000);
   }
-  form.onsubmit = (event) => {
+  form.onsubmit = async (event) => {
     event.preventDefault();
     if ($("#save").disabled) {
       status.textContent = $("#status").textContent || "Controlla i versi prima dell’invio.";
@@ -93,14 +89,14 @@
     }
     const { subject, body } = message();
     if (event.submitter === $("#webmail")) {
-      status.textContent = "Allega il PNG e verifica che il testo sia completo prima di inviare.";
-      location.href =
-        "mailto:" +
-        recipient +
-        "?subject=" +
-        encodeURIComponent(subject) +
-        "&body=" +
-        encodeURIComponent(body.replaceAll("\n", "\r\n"));
+      update();
+      try {
+        await navigator.clipboard.writeText(preview.value);
+        status.textContent = "Modello copiato. Incollalo nella webmail e verifica destinatario e oggetto.";
+      } catch {
+        preview.select();
+        status.textContent = "Copia il testo selezionato e incollalo nella webmail.";
+      }
       return;
     }
     try {

@@ -22,9 +22,9 @@ Per modificare il progetto usa **index.html** con gli altri file nella stessa ca
 
 Per il bando, la scadenza e le modalità di consegna fai riferimento alla Commissione Cultura. Le indicazioni sulla partecipazione e sulla premiazione riprendono il prototipo fornito per il progetto.
 
-## Consegna
+## Consegna e privacy
 
-Apri «Partecipa via email», controlla nome e cognome e aggiungi la classe. Verifica che la firma suggerita corrisponda al tuo nome. «Scarica email con PNG» crea una bozza .eml. Aprila con un programma compatibile, controlla il contenuto e premi Invia. Per la webmail scarica il PNG e allegalo manualmente al messaggio precompilato. Conserva il codice [URLO-2026-27] nell’oggetto per consentire alla Commissione di trovare la poesia.
+La candidatura è sospesa in attesa dell’informativa e dell’autorizzazione della scuola. Dopo la verifica con il titolare e il RPD, aggiorna il testo in index.html, configura noticeURL in submission.js con il collegamento HTTPS approvato e rigenera l’HTML con node portable.mjs --png. Verifica anche le condizioni per la pubblicazione delle opere. Il modello email contiene testo e impostazioni della cartolina, senza allegati. L’invio richiede un’azione nel programma di posta.
 
 ## Letture dell’atto III
 

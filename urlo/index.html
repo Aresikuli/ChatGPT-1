@@ -167,15 +167,14 @@
                 <summary>Testo e consegna</summary>
                 <p>
                   Scrivi una poesia originale e inedita in versi liberi o metrici. Puoi usare l’italiano o
-                  più lingue, con traduzione. Usa «Partecipa via email» per inviare la cartolina in PNG. Per il regolamento e le scadenze
+                  più lingue, con traduzione. Consulta «Partecipazione e privacy» per la consegna. Per il regolamento e le scadenze
                   rivolgiti alla <strong>Commissione Cultura</strong> del Liceo.
                 </p>
               </details>
               <details>
                 <summary>Premiazione</summary>
                 <p>
-                  I testi selezionati saranno letti in pubblico e pubblicati nell’antologia poetica
-                  d’Istituto 2026/2027.
+                  Per i testi selezionati sono previste la lettura pubblica e la pubblicazione nell’antologia d’Istituto 2026/2027, secondo le condizioni e le autorizzazioni comunicate dalla scuola.
                 </p>
               </details>
             </div>
@@ -189,7 +188,7 @@
                   <label for="titleText">Titolo <small>Facoltativo</small></label>
                   <input id="titleText" maxlength="54" placeholder="Titolo della poesia" />
                   <label for="poem">I tuoi versi <small id="count"></small></label>
-                  <textarea id="poem" rows="3" maxlength="360" placeholder="Scrivi qui i tuoi versi…">
+                  <textarea spellcheck="false" id="poem" rows="3" maxlength="360" placeholder="Scrivi qui i tuoi versi…">
 Nel rumore di mille passi
 cerco il filo rosso della mia voce,
 dove ogni sillaba diventa ala.</textarea
@@ -253,23 +252,34 @@ dove ogni sillaba diventa ala.</textarea
                   </div>
                   <p role="status" id="status"></p>
                   <details id="delivery">
-                    <summary>Partecipa via email</summary>
-                    <p>La Commissione Cultura riceverà il PNG e i dati qui sotto per verificare e ordinare le candidature.</p>
+                    <summary>Partecipazione e privacy</summary>
+                    <p>Puoi scrivere, ascoltare e scaricare il PNG sul tuo dispositivo. Il sito non invia i versi
+                    mentre scrivi. Su un dispositivo condiviso chiudi la pagina ed elimina le copie locali dopo l’uso.</p>
+                    <p>La versione online è ospitata da GitHub Pages, che registra dati tecnici come l’indirizzo IP
+                    per la sicurezza del servizio. <a href="https://docs.github.com/it/site-policy/privacy-policies/github-general-privacy-statement" rel="noreferrer">Privacy di GitHub</a></p>
+                    <p>Se invii la candidatura, la Commissione Cultura riceve via email nome, classe, indirizzo del mittente,
+                    titolo, versi, firma facoltativa e impostazioni grafiche per gestire il concorso e ricreare la cartolina.
+                    Evita dettagli personali tuoi o di altre persone nei versi.</p>
+                    <p>La bozza e la posta restano leggibili sui dispositivi e nei servizi di posta. Gli archivi locali
+                    della Commissione sono cifrati. Il sito non trasmette i testi a servizi di IA.</p>
+                    <p id="pendingNotice">Le candidature online sono sospese in attesa dell’informativa della scuola.
+                    Per informazioni sul concorso e sui tuoi dati contatta la Commissione Cultura.</p>
+                    <p id="schoolNotice" hidden><a rel="noreferrer" target="_blank">Leggi l’informativa della scuola prima di partecipare</a></p>
                     <p id="recipient">rmadelaide-docenti-commissionecultura@mail.scuole.vda.it</p>
-                    <form id="submission">
+                    <form id="submission" hidden autocomplete="off">
                       <label for="student">Nome e cognome</label>
-                      <input id="student" required pattern=".*\S.*" maxlength="80" autocomplete="name" />
+                      <input id="student" required pattern=".*\S.*" maxlength="80" autocomplete="off" />
                       <p id="nameHint">La firma sul PNG è facoltativa. Inserisci il tuo nome nell’email anche se usi uno pseudonimo.</p>
                       <label for="schoolClass">Classe e sezione</label>
                       <input id="schoolClass" required pattern=".*\S.*" maxlength="24" placeholder="Es. 4ª B" />
                       <p>Apri la bozza .eml in un programma di posta compatibile, controlla il destinatario e premi Invia.</p>
                       <div class="actions">
-                        <button id="draft" type="submit">Scarica email con PNG</button>
+                        <button id="draft" type="submit">Scarica bozza email</button>
                       </div>
                       <details>
                         <summary>Usi la webmail?</summary>
-                        <p>Scarica il PNG, apri l’email e allega il file prima di inviarla. Puoi anche copiare il modello qui sotto.</p>
-                        <div class="actions"><button id="webmail" type="submit">Apri email senza allegato</button></div>
+                        <p>Copia il modello qui sotto nella tua webmail e invialo senza allegati. Conserva il codice nell’oggetto e le righe con le impostazioni.</p>
+                        <div class="actions"><button id="webmail" type="submit">Copia modello</button></div>
                         <label for="mailText">Modello email</label>
                         <textarea id="mailText" readonly rows="8"></textarea>
                       </details>

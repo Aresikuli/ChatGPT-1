@@ -1,0 +1,18 @@
+Oggetto — L’urlo di una generazione, verifica privacy prima dell’apertura delle candidature
+
+Alla Dirigenza e al Responsabile della protezione dei dati,
+
+per il concorso del Liceo Regina Maria Adelaide vorremmo aprire le candidature via email. Il laboratorio consente di scrivere e scaricare la cartolina sul dispositivo. GitHub Pages ospita la pagina e registra dati tecnici. La candidatura avverrebbe inviando un messaggio di testo alla Commissione con mittente, nome, classe, titolo, versi, eventuale firma e impostazioni grafiche. La Commissione potrebbe creare un archivio locale cifrato e una seconda copia cifrata con identificativo casuale, titolo e versi. È in valutazione un eventuale uso dell’IA per la lettura assistita dei testi.
+
+Vi chiediamo di confermare per iscritto i seguenti elementi e di fornire un link all’informativa approvata, comprensibile anche ai minori.
+
+1. Identità e contatti del titolare, del RPD e del referente per i diritti.
+2. Finalità e base giuridica per ciascuna operazione, dati necessari e facoltativi, conseguenze della mancata comunicazione, cautele per minori e dati particolari eventualmente presenti nei versi.
+3. Casella autorizzata e persone abilitate, destinatari, fornitori, eventuali trasferimenti extra SEE e garanzie per sito, posta e archiviazione.
+4. Tempi di conservazione e cancellazione di messaggi, archivi, copie di lavoro e backup. Modalità per esercitare i diritti applicabili, revocare eventuali consensi e presentare reclamo al Garante.
+5. Regole per lettura pubblica, antologia, eventuale pubblicazione dei nomi e diritti d’autore, comprese le eventuali autorizzazioni specifiche degli esercenti la responsabilità genitoriale.
+6. Valutazione separata dell’eventuale impiego dell’IA, sua necessità, base giuridica, minimizzazione, fornitore e contratto, riuso per addestramento, conservazione, supervisione umana e necessità di una valutazione d’impatto. In attesa delle vostre indicazioni i testi non saranno inoltrati a servizi di IA.
+
+Chiediamo inoltre conferma dell’autorizzazione all’hosting pubblico su GitHub Pages e delle misure tecniche e organizzative richieste prima di attivare il modulo.
+
+Grazie per la collaborazione.
