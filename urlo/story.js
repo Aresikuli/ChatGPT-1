@@ -165,7 +165,12 @@ $("#write").onclick = () => {
 const lipCtx = $("#lips").getContext("2d");
 let lastBreath = -1;
 function breathe(amount) {
-  if (!portrait.naturalWidth || abs(amount - lastBreath) < 0.004) return;
+  if (amount < 0.004 || !portrait.complete || !portrait.naturalWidth) {
+    portrait.classList.remove("breathing");
+    lastBreath = -1;
+    return;
+  }
+  if (abs(amount - lastBreath) < 0.004) return;
   lastBreath = amount;
   for (let row = 0; row < 106; row++) {
     const y = 456 + row;
@@ -176,6 +181,7 @@ function breathe(amount) {
     lipCtx.clearRect(0, row, 160, 1);
     lipCtx.drawImage(portrait, 897, y - shift, 160, 1, 0, row, 160, 1);
   }
+  portrait.classList.add("breathing");
 }
 let W,
   H,
