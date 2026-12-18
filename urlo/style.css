@@ -1642,3 +1642,30 @@ article {
     font-size: 10px;
   }
 }
+
+#delivery {
+  margin-top: 20px;
+  overflow-wrap: anywhere;
+  font-size: 15px;
+  line-height: 1.55;
+}
+#delivery > summary {
+  color: var(--red);
+  font-size: 18px;
+}
+#delivery input, #delivery textarea {
+  font: 16px/1.5 Manrope, sans-serif;
+}
+#delivery #draft {
+  color: white;
+  background: var(--red);
+}
+#recipient, #nameHint {
+  font-size: 14px;
+}
+#deliveryStatus {
+  font-weight: 700;
+}
+.proof:has(#delivery[open]) {
+  position: static;
+}

@@ -16,11 +16,15 @@ Per modificare il progetto usa **index.html** con gli altri file nella stessa ca
 - Sul telefono scorri in verticale liberamente oppure fai scorrere il dito verso sinistra per avanzare di una scena e verso destra per tornare indietro.
 - Sfiora le labbra o pizzica la linea per liberare le parole. Segui la parola «voce» fino alla trasformazione in rondine. Durante il volo, un tocco dà un impulso alle ali. Per usare la tastiera seleziona i comandi con Tab e premi Invio o Spazio. I cinque punti dell’atto III portano ai singoli versi. La freccia in basso accompagna il volo fino alla città e alla domanda finale. «Scrivi la tua poesia» porta direttamente al campo dei versi.
 - L’indice consente di ridurre il movimento. L’impostazione iniziale rispetta la preferenza del sistema.
-- «Un’idea» propone uno spunto. «Variazione» cambia edizione, carattere e allineamento senza modificare i versi. «Ingrandisci» apre la prova di stampa. Titolo e firma restano vuoti se non compilati. Seleziona «Crediti del concorso» per aggiungere il nome del progetto, la scuola e l’anno alla cartolina.
+- «Suggerisci un tema» propone uno spunto. «Variazione» cambia edizione, carattere e allineamento senza modificare i versi. «Ingrandisci» apre la prova di stampa. Titolo e firma restano vuoti se non compilati. Seleziona «Crediti del concorso» per aggiungere il nome del progetto, la scuola e l’anno alla cartolina.
 - Nel laboratorio, prova un testo fino a 360 caratteri. Gli a capo sono conservati. Se il testo occupa troppe righe, l’interfaccia segnala come adattarlo senza troncarlo. Il limite riguarda la cartolina, non il bando.
 - «Ascolta i versi» attiva anche il suono generale e trasforma le parole in musica. Ogni attacco fa pulsare l’onda sull’anteprima. «Interrompi» ferma la melodia. Per spegnere anche lo sfondo sonoro usa il controllo in alto. «Scarica PNG» salva una cartolina di 1800 × 1040 pixel. Il browser elabora tutto in locale. Ricaricando la pagina si possono perdere le modifiche.
 
 Per il bando, la scadenza e le modalità di consegna fai riferimento alla Commissione Cultura. Le indicazioni sulla partecipazione e sulla premiazione riprendono il prototipo fornito per il progetto.
+
+## Consegna
+
+Apri «Partecipa via email», controlla nome e cognome e aggiungi la classe. Verifica che la firma suggerita corrisponda al tuo nome. «Scarica email con PNG» crea una bozza .eml. Aprila con un programma compatibile, controlla il contenuto e premi Invia. Per la webmail scarica il PNG e allegalo manualmente al messaggio precompilato. Conserva il codice [URLO-2026-27] nell’oggetto per consentire alla Commissione di trovare la poesia.
 
 ## Letture dell’atto III
 
