@@ -148,9 +148,9 @@ header button,
   font-weight: 700;
   letter-spacing: 0.028em;
 }
-.brand svg {
-  color: var(--red);
-  width: clamp(40px, 3.35vw, 62px);
+.brand img {
+  height: auto;
+  width: clamp(48px, 4.3vw, 68px);
 }
 .brand small {
   display: block;
@@ -861,8 +861,8 @@ footer button {
     letter-spacing: 0;
     font-size: clamp(9px, 2.65vw, 13px);
   }
-  .brand svg {
-    width: 8.5vw;
+  .brand img {
+    width: clamp(38px, 12vw, 52px);
   }
   .tools button {
     gap: 0;
@@ -933,8 +933,8 @@ footer button {
     font-size: 10px;
     gap: 8px;
   }
-  .brand svg {
-    width: 30px;
+  .brand img {
+    width: 38px;
   }
   #cover {
     top: 36%;

@@ -37,7 +37,7 @@ I versi sono tratti da *Mattina* di Giuseppe Ungaretti, *Non chiederci la parola
 - `audio.js` gestisce il sintetizzatore Web Audio e il comando del suono.
 - `postcard.js` impagina testo e firma, disegna l’onda e genera il PNG.
 - `fonts/` contiene Bodoni Moda, Cormorant Garamond e Manrope con le relative licenze SIL Open Font License.
-- Le immagini sono rielaborazioni generate a partire dalla locandina fornita come riferimento. Il simbolo del libro è un elemento grafico originale del sito. Lo zoom usa solo volto-oro.png. Per cambiare ritratto aggiorna gli ancoraggi in `film`, la zona di `breathe` e la maschera di #portrait. I due vecchi livelli macro sono conservati come sorgenti.
+- Le immagini sono rielaborazioni generate a partire dalla locandina fornita come riferimento. Il logo della Commissione Cultura è una versione scontornata del sigillo fornito. Lo zoom usa solo volto-oro.png. Per cambiare ritratto aggiorna gli ancoraggi in `film`, la zona di `breathe` e la maschera di #portrait. I due vecchi livelli macro sono conservati come sorgenti.
 
 ## Creare una nuova edizione autonoma
 
