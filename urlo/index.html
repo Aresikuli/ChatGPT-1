@@ -240,7 +240,7 @@ dove ogni sillaba diventa ala.</textarea
                     <p>La versione online è ospitata da GitHub Pages, che registra dati tecnici come l’indirizzo IP
                     per la sicurezza del servizio. <a href="https://docs.github.com/it/site-policy/privacy-policies/github-general-privacy-statement" rel="noreferrer">Privacy di GitHub</a></p>
                     <p>Se invii la candidatura, la Commissione Cultura riceve via email nome, classe, indirizzo del mittente,
-                    titolo, versi e firma facoltativa per gestire il concorso.
+                    titolo, versi, firma facoltativa e, se allegata, la cartolina PNG per gestire il concorso.
                     Evita dettagli personali tuoi o di altre persone nei versi.</p>
                     <p>La bozza e la posta restano leggibili sui dispositivi e nei servizi di posta. Gli archivi locali
                     della Commissione sono cifrati. Il sito non trasmette i testi a servizi di IA.</p>
@@ -253,6 +253,13 @@ dove ogni sillaba diventa ala.</textarea
                       <p id="nameHint">Se hai firmato con uno pseudonimo, qui inserisci il tuo nome.</p>
                       <label for="schoolClass">Classe e sezione</label>
                       <input id="schoolClass" required pattern=".*\S.*" maxlength="24" placeholder="Es. 4ª B" />
+                      <label class="attach"><input id="attach" type="checkbox" checked />Allega la cartolina PNG</label>
+                      <div class="actions"><button id="draft" type="submit">Scarica bozza con PNG</button></div>
+                      <p id="draftHint">Apri il file .eml in un’app compatibile, controlla la bozza e premi Invia.</p>
+                      <div id="manualPng">
+                        <p>Preferisci Gmail o l’app di posta? Salva il PNG, poi allegalo con la graffetta nella bozza.</p>
+                        <button type="button" id="getPng">Salva PNG</button>
+                      </div>
                       <p>Gmail riceve i dati e i versi tramite un link che può restare nella cronologia. Controlla la bozza e premi Invia.</p>
                       <div class="actions">
                         <button id="composeGmail" type="submit">Apri in Gmail</button>
@@ -260,8 +267,7 @@ dove ogni sillaba diventa ala.</textarea
                       </div>
                       <details>
                         <summary>Altre opzioni di invio</summary>
-                        <div class="actions"><button id="draft" type="submit">Scarica bozza email</button></div>
-                        <p>Copia il modello qui sotto nella tua webmail e invialo senza allegati. Conserva il codice nell’oggetto e le righe con le impostazioni.</p>
+                        <p>Copia il testo nella tua webmail e conserva il codice nell’oggetto. Gli allegati vanno aggiunti a mano.</p>
                         <div class="actions"><button id="webmail" type="submit">Copia modello</button></div>
                         <label for="mailText">Modello email</label>
                         <textarea id="mailText" readonly rows="8"></textarea>
