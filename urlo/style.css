@@ -1656,7 +1656,7 @@ article {
 #delivery input, #delivery textarea {
   font: 16px/1.5 Manrope, sans-serif;
 }
-#delivery #composeGmail {
+#submission #composeGmail {
   color: white;
   background: var(--red);
 }
@@ -1666,8 +1666,20 @@ article {
 #deliveryStatus {
   font-weight: 700;
 }
-.proof:has(#delivery[open]) {
+.proof:has(#submission) {
   position: static;
 }
 #delivery [hidden] { display: none; }
 #delivery a { color: var(--red); text-decoration: underline; }
+
+#join {font-size:clamp(32px,3vw,48px);text-align:center;margin:1.1em 0 .25em}
+#submission {font-size:14px;line-height:1.5}
+#submission input,#submission textarea {font:16px/1.5 Manrope,sans-serif}
+#submission input {scroll-margin-top:var(--bar)}
+#submission label {margin-top:14px}
+#submission summary,#delivery summary {font-size:15px}
+#submission #nameHint {font-size:13px;margin:6px 0}
+#submission #composeGmail:hover {background:#8c1111}
+#submission .actions button {padding-inline:8px}
+#submission #mailText {overflow-wrap:anywhere}
+.intro .tutorial { display: inline-block; padding: 12px 0; color: #b31919; font-size: 0.9rem; text-underline-offset: 4px; }

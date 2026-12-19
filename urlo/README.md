@@ -24,7 +24,7 @@ Per il bando, la scadenza e le modalità di consegna fai riferimento alla Commis
 
 ## Consegna e privacy
 
-La candidatura è sospesa in attesa dell’informativa e dell’autorizzazione della scuola. Dopo la verifica con il titolare e il RPD, aggiorna il testo in index.html, configura noticeURL in submission.js con il collegamento HTTPS approvato e rigenera l’HTML con node portable.mjs --png. Verifica anche le condizioni per la pubblicazione delle opere. Il modello email contiene testo e impostazioni della cartolina, senza allegati. L’invio richiede un’azione nel programma di posta.
+Nell’Atto V, verifica il nome e la classe, poi scegli «Apri in Gmail» o «App di posta». L’apertura di Gmail trasferisce i dati a Google tramite URL. Verifica il messaggio e premi Invia. Il modello include testo e impostazioni grafiche. In «Altre opzioni di invio» puoi scaricare la bozza .eml o copiare il testo.
 
 ## Letture dell’atto III
 
