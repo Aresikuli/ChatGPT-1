@@ -46,7 +46,8 @@
 
   const attach = $("#attach");
   function syncAttachment() {
-    $("#draft").textContent = attach.checked ? "Scarica bozza con PNG" : "Scarica bozza solo testo";
+    $("#pngState").textContent = attach.checked ? "Attivo · inclusa nella bozza .eml" : "Disattivato · solo testo";
+    $("#draft").textContent = attach.checked ? "Scarica bozza con PNG (.eml)" : "Scarica bozza solo testo";
     $("#manualPng").hidden = !attach.checked;
   }
   attach.onchange = syncAttachment;
