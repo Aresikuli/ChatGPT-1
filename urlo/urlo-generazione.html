@@ -1694,17 +1694,6 @@ article {
 #submission #composeGmail:hover {background:#8c1111}
 #submission .actions button {padding-inline:8px}
 #submission #mailText {overflow-wrap:anywhere}
-#submission .attach {display:flex;align-items:center;gap:10px;cursor:pointer}
-#submission #attach {width:20px;height:20px;margin:0;padding:0;appearance:auto;accent-color:var(--red)}
-#submission #draft {width:100%;background:var(--red);color:white}
-#submission #getPng {color:var(--red);text-decoration:underline;text-underline-offset:3px;padding:8px 0}
-#submission #draftHint {font-size:13px;margin:6px 0 16px}
-#submission label.attach {border:1px solid currentColor;border-radius:12px;padding:14px;cursor:pointer;line-height:1.4;font-size:16px;font-weight:700}
-#submission label.attach:has(:checked) {background:#fffaf2;color:#991617}
-#submission .attach small {display:block;font:13px/1.5 Manrope,sans-serif}
-#submission #attach {flex:none;cursor:pointer}
-#submission #getPng {border:1px solid currentColor;border-radius:24px;padding:10px 24px;text-decoration:none}
-#submission #manualPng[hidden] {display:none}
 </style>
   </head>
   <body>
@@ -1928,7 +1917,7 @@ dove ogni sillaba diventa ala.</textarea
                   </div>
                   <p role="status" id="status"></p>
                   <h3 id="join">Partecipa</h3>
-                  <p class="privacy">Scegli se includere il PNG e verifica nome e classe.</p>
+                  <p class="privacy">La bozza include i tuoi versi. Basta controllare nome e classe.</p>
                   <details id="delivery">
                     <summary>Partecipazione e privacy</summary>
                     <p>Puoi scrivere, ascoltare e scaricare il PNG sul tuo dispositivo. Il sito non invia i versi
@@ -1944,20 +1933,12 @@ dove ogni sillaba diventa ala.</textarea
                     <p id="recipient">rmadelaide-docenti-commissionecultura@mail.scuole.vda.it</p>
                   </details>
                   <form id="submission" autocomplete="off">
-                      <label class="attach" for="attach"><input id="attach" type="checkbox" checked />
-                        <span>Allega la cartolina PNG<small id="pngState">Attivo · inclusa nella bozza .eml</small></span>
-                      </label>
                       <label for="student">Nome e cognome</label>
                       <input id="student" placeholder="Nome e cognome" required pattern=".*\S.*" maxlength="80" autocomplete="name" />
                       <p id="nameHint">Se hai firmato con uno pseudonimo, qui inserisci il tuo nome.</p>
                       <label for="schoolClass">Classe e sezione</label>
                       <input id="schoolClass" required pattern=".*\S.*" maxlength="24" placeholder="Es. 4ª B" />
-                      <div class="actions"><button id="draft" type="submit">Scarica bozza con PNG (.eml)</button></div>
-                      <p id="draftHint">Apri il file .eml in un’app compatibile, controlla la bozza e premi Invia.</p>
-                      <div id="manualPng">
-                        <p><strong>Gmail e app di posta</strong><br>Il PNG va aggiunto a mano. Salvalo, apri la posta e selezionalo con la graffetta.</p>
-                        <button type="button" id="getPng">Salva PNG</button>
-                      </div>
+                      <p>Ti consigliamo di allegare all’email anche la cartolina PNG della tua poesia. È facoltativo.</p>
                       <p>Gmail riceve i dati e i versi tramite un link che può restare nella cronologia. Controlla la bozza e premi Invia.</p>
                       <div class="actions">
                         <button id="composeGmail" type="submit">Apri in Gmail</button>
@@ -1965,7 +1946,8 @@ dove ogni sillaba diventa ala.</textarea
                       </div>
                       <details>
                         <summary>Altre opzioni di invio</summary>
-                        <p>Copia il testo nella tua webmail e conserva il codice nell’oggetto. Gli allegati vanno aggiunti a mano.</p>
+                        <div class="actions"><button id="draft" type="submit">Scarica bozza email</button></div>
+                        <p>Copia il modello qui sotto nella tua webmail e conserva il codice nell’oggetto.</p>
                         <div class="actions"><button id="webmail" type="submit">Copia modello</button></div>
                         <label for="mailText">Modello email</label>
                         <textarea id="mailText" readonly rows="8"></textarea>
@@ -3933,20 +3915,6 @@ document.fonts.ready.then(() => {
   $("#delivery").addEventListener("toggle", update);
   update();
 
-  const attach = $("#attach");
-  function syncAttachment() {
-    $("#pngState").textContent = attach.checked ? "Attivo · inclusa nella bozza .eml" : "Disattivato · solo testo";
-    $("#draft").textContent = attach.checked ? "Scarica bozza con PNG (.eml)" : "Scarica bozza solo testo";
-    $("#manualPng").hidden = !attach.checked;
-  }
-  attach.onchange = syncAttachment;
-  window.addEventListener("pageshow", syncAttachment);
-  syncAttachment();
-  $("#getPng").onclick = () => {
-    $("#save").click();
-    status.textContent = $("#status").textContent;
-  };
-
   function base64(text) {
     return btoa(Array.from(new TextEncoder().encode(text), (byte) => String.fromCharCode(byte)).join(""));
   }
@@ -3954,29 +3922,15 @@ document.fonts.ready.then(() => {
     return data.match(/.{1,76}/g).join("\r\n");
   }
   function downloadDraft(subject, body) {
-    const boundary = "=_urlo_cartolina";
-    const parts = [
-      "Content-Type: text/plain; charset=UTF-8",
-      "Content-Transfer-Encoding: base64",
-      "",
-      wrap(base64(body.replaceAll("\n", "\r\n"))),
-    ];
-    if (attach.checked) {
-      const png = $("#card").toDataURL("image/png");
-      if (!png.startsWith("data:image/png;base64,")) throw new Error("PNG non disponibile");
-      parts.unshift('Content-Type: multipart/mixed; boundary="' + boundary + '"', "", "--" + boundary);
-      parts.push("--" + boundary,
-        'Content-Type: image/png; name="poesia.png"',
-        'Content-Disposition: attachment; filename="poesia.png"',
-        "Content-Transfer-Encoding: base64", "",
-        wrap(png.split(",")[1]), "--" + boundary + "--");
-    }
     const data = [
       "X-Unsent: 1",
       "To: " + recipient,
       "Subject: " + subject,
       "MIME-Version: 1.0",
-      ...parts,
+      "Content-Type: text/plain; charset=UTF-8",
+      "Content-Transfer-Encoding: base64",
+      "",
+      wrap(base64(body.replaceAll("\n", "\r\n"))),
       "",
     ].join("\r\n");
     const link = document.createElement("a");
@@ -3989,7 +3943,7 @@ document.fonts.ready.then(() => {
   }
   form.onsubmit = (event) => {
     event.preventDefault();
-    prepare(event.submitter || $("#draft"));
+    prepare(event.submitter || $("#composeGmail"));
   };
   async function prepare(button) {
     if ($("#save").disabled) {
@@ -3997,18 +3951,17 @@ document.fonts.ready.then(() => {
       return;
     }
     const { subject, body } = message();
-    const reminder = attach.checked ? " Ricorda di allegare il PNG con la graffetta." : "";
     if (button === $("#nativeMail")) {
       location.href = "mailto:" + recipient + "?subject=" + encodeURIComponent(subject) +
         "&body=" + encodeURIComponent(body.replaceAll("\n", "\r\n"));
-      status.textContent = "Se la posta non si apre, usa le altre opzioni di invio." + reminder;
+      status.textContent = "Se la posta non si apre, usa le altre opzioni di invio.";
       return;
     }
     if (button === $("#composeGmail")) {
       const url = new URL("https://mail.google.com/mail/");
       url.search = new URLSearchParams({ view: "cm", fs: "1", to: recipient, su: subject, body });
       window.open(url.href, "_blank", "noopener,noreferrer");
-      status.textContent = "Se Gmail non si apre, usa la bozza email o copia il modello." + reminder;
+      status.textContent = "Se Gmail non si apre, usa la bozza email o copia il modello.";
       return;
     }
     if (button === $("#webmail")) {

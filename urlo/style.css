@@ -1682,14 +1682,3 @@ article {
 #submission #composeGmail:hover {background:#8c1111}
 #submission .actions button {padding-inline:8px}
 #submission #mailText {overflow-wrap:anywhere}
-#submission .attach {display:flex;align-items:center;gap:10px;cursor:pointer}
-#submission #attach {width:20px;height:20px;margin:0;padding:0;appearance:auto;accent-color:var(--red)}
-#submission #draft {width:100%;background:var(--red);color:white}
-#submission #getPng {color:var(--red);text-decoration:underline;text-underline-offset:3px;padding:8px 0}
-#submission #draftHint {font-size:13px;margin:6px 0 16px}
-#submission label.attach {border:1px solid currentColor;border-radius:12px;padding:14px;cursor:pointer;line-height:1.4;font-size:16px;font-weight:700}
-#submission label.attach:has(:checked) {background:#fffaf2;color:#991617}
-#submission .attach small {display:block;font:13px/1.5 Manrope,sans-serif}
-#submission #attach {flex:none;cursor:pointer}
-#submission #getPng {border:1px solid currentColor;border-radius:24px;padding:10px 24px;text-decoration:none}
-#submission #manualPng[hidden] {display:none}
