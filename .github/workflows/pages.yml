@@ -35,7 +35,7 @@ jobs:
           mkdir -p public/{urlo,video,template}
           cp index.html public/
           cp urlo/urlo-generazione.html public/urlo/
-          cp video/{index.html,Tutorial.mp4,Tutorial.vtt,Un-battito.mp4,Un-battito.srt,Un-mondo-da-dire.mp4,Un-mondo-da-dire.srt} public/video/
+          cp video/{index.html,Un-battito.mp4,Un-battito.srt,Un-mondo-da-dire.mp4,Un-mondo-da-dire.srt} public/video/
           cp template/{Avorio,Notte,Cremisi}.png public/template/
 
       - name: Upload Pages artifact

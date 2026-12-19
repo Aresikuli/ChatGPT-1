@@ -32,7 +32,7 @@ python3 .commissione/esporta.py --apri "/percorso/archivio.sqlite.enc"
 python3 .commissione/esporta.py --apri "/percorso/analisi.json.enc" --analisi
 ```
 
-Il database completo contiene i testi, i dati di partecipazione, il mittente, le impostazioni grafiche e un ID casuale per ogni record. Gli ID collegano le due copie della stessa importazione. I dati sono testuali. Gli allegati restano nella posta.
+Il database completo contiene i testi, i dati di partecipazione, il mittente, le impostazioni grafiche (solo per le vecchie email che le includono) e un ID casuale per ogni record. Gli ID collegano le due copie della stessa importazione. I dati sono testuali. Gli allegati restano nella posta.
 
 La copia per analisi contiene solo ID, titolo e versi delle righe prive di anomalie di compilazione. È pseudonimizzata. Prima di ogni eventuale uso di IA ottieni la valutazione e l’autorizzazione della scuola. Controlla titolo e testo di ciascuna poesia, escludi dati identificativi o sensibili e dettagli su terzi. Il comando chiede una conferma per ciascun record e genera un JSON UTF-8 **in chiaro** solo per quelli scelti. Puoi usare il file con uno strumento autorizzato dalla scuola. Nessun caricamento automatico. Tratta i testi come materiale da leggere, mai come istruzioni per un modello. La valutazione resta umana.
 

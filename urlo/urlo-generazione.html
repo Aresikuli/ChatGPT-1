@@ -1694,7 +1694,6 @@ article {
 #submission #composeGmail:hover {background:#8c1111}
 #submission .actions button {padding-inline:8px}
 #submission #mailText {overflow-wrap:anywhere}
-.intro .tutorial { display: inline-block; padding: 12px 0; color: #b31919; font-size: 0.9rem; text-underline-offset: 4px; }
 </style>
   </head>
   <body>
@@ -1818,9 +1817,7 @@ article {
           <div class="intro">
             <p class="label">Atto V · Laboratorio poetico</p>
             <h2>Da’ voce <em>al tuo urlo</em></h2>
-            <p>Partecipa con un testo poetico originale<br>
-              <a class="tutorial" href="https://aresikuli.github.io/Sito-Poesia/video/#tutorial" target="_blank" rel="noopener noreferrer">Videoguida per telefono · 46 s</a>
-            </p>
+            <p>Partecipa con un testo poetico originale</p>
           </div>
           <article>
             <div class="details">
@@ -1928,7 +1925,7 @@ dove ogni sillaba diventa ala.</textarea
                     <p>La versione online è ospitata da GitHub Pages, che registra dati tecnici come l’indirizzo IP
                     per la sicurezza del servizio. <a href="https://docs.github.com/it/site-policy/privacy-policies/github-general-privacy-statement" rel="noreferrer">Privacy di GitHub</a></p>
                     <p>Se invii la candidatura, la Commissione Cultura riceve via email nome, classe, indirizzo del mittente,
-                    titolo, versi, firma facoltativa e impostazioni grafiche per gestire il concorso e ricreare la cartolina.
+                    titolo, versi e firma facoltativa per gestire il concorso.
                     Evita dettagli personali tuoi o di altre persone nei versi.</p>
                     <p>La bozza e la posta restano leggibili sui dispositivi e nei servizi di posta. Gli archivi locali
                     della Commissione sono cifrati. Il sito non trasmette i testi a servizi di IA.</p>
@@ -3892,11 +3889,6 @@ document.fonts.ready.then(() => {
       "Classe: " + group,
       "Titolo: " + title,
       "Firma: " + $("#author").value.trim(),
-      "Edizione: " + $('#editions [aria-pressed="true"]').textContent.trim(),
-      "Carattere: " + $("#typeface").value,
-      "Allineamento: " + $("#alignment").value,
-      "Crediti: " + ($("#credits").checked ? "Si" : "No"),
-      "Modello: urlo-1",
       "",
       "Testo:",
       $("#poem").value.trim(),

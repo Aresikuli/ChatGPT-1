@@ -24,7 +24,7 @@ Per il bando, la scadenza e le modalità di consegna fai riferimento alla Commis
 
 ## Consegna e privacy
 
-Nell’Atto V, verifica il nome e la classe, poi scegli «Apri in Gmail» o «App di posta». L’apertura di Gmail trasferisce i dati a Google tramite URL. Verifica il messaggio e premi Invia. Il modello include testo e impostazioni grafiche. In «Altre opzioni di invio» puoi scaricare la bozza .eml o copiare il testo.
+Nell’Atto V, verifica il nome e la classe, poi scegli «Apri in Gmail» o «App di posta». L’apertura di Gmail trasferisce i dati a Google tramite URL. Verifica il messaggio e premi Invia. Il modello include nome, classe, titolo, firma e versi. In «Altre opzioni di invio» puoi scaricare la bozza .eml o copiare il testo.
 
 ## Letture dell’atto III
 
