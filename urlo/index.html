@@ -231,6 +231,10 @@ dove ogni sillaba diventa ala.</textarea
                     </button>
                   </div>
                   <p role="status" id="status"></p>
+                  <div class="actions">
+                    <button id="gmail" type="button" aria-controls="delivery" aria-describedby="gmailHint" disabled>Prepara email per Gmail</button>
+                  </div>
+                  <p class="privacy" id="gmailHint">Candidature sospese in attesa dell’informativa della scuola.</p>
                   <details id="delivery">
                     <summary>Partecipazione e privacy</summary>
                     <p>Puoi scrivere, ascoltare e scaricare il PNG sul tuo dispositivo. Il sito non invia i versi
@@ -252,12 +256,15 @@ dove ogni sillaba diventa ala.</textarea
                       <p id="nameHint">La firma sul PNG è facoltativa. Inserisci il tuo nome nell’email anche se usi uno pseudonimo.</p>
                       <label for="schoolClass">Classe e sezione</label>
                       <input id="schoolClass" required pattern=".*\S.*" maxlength="24" placeholder="Es. 4ª B" />
-                      <p>Apri la bozza .eml in un programma di posta compatibile, controlla il destinatario e premi Invia.</p>
+                      <p>Quando apri Gmail, il link trasmette i dati e i versi a Google e può restare nella cronologia del browser. Verifica la bozza e premi Invia in Gmail.</p>
+                      <div class="actions">
+                        <button id="composeGmail" type="button">Apri in Gmail</button>
+                      </div>
                       <div class="actions">
                         <button id="draft" type="submit">Scarica bozza email</button>
                       </div>
                       <details>
-                        <summary>Usi la webmail?</summary>
+                        <summary>Copia il modello per altre webmail</summary>
                         <p>Copia il modello qui sotto nella tua webmail e invialo senza allegati. Conserva il codice nell’oggetto e le righe con le impostazioni.</p>
                         <div class="actions"><button id="webmail" type="submit">Copia modello</button></div>
                         <label for="mailText">Modello email</label>

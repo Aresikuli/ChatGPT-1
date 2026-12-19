@@ -9,7 +9,18 @@
   const campaign = "[URLO-2026-27]";
   // Set only after the school approves the competition notice and opens submissions.
   const noticeURL = "";
-  if (!noticeURL.startsWith("https://")) return;
+  const delivery = $("#delivery");
+  const gmail = $("#gmail");
+  const enabled = noticeURL.startsWith("https://");
+  gmail.disabled = !enabled;
+  if (!enabled) return;
+  $("#gmailHint").textContent = "Controlla nome e classe prima di aprire la bozza.";
+  gmail.onclick = () => {
+    delivery.open = true;
+    const field = student.value.trim() ? schoolClass : student;
+    field.focus({ preventScroll: true });
+    field.scrollIntoView({ block: "center", behavior: reduced ? "instant" : "smooth" });
+  };
   $("#pendingNotice").hidden = true;
   $("#schoolNotice a").href = noticeURL;
   $("#schoolNotice").hidden = form.hidden = false;
@@ -81,14 +92,27 @@
     link.remove();
     setTimeout(() => URL.revokeObjectURL(link.href), 60000);
   }
-  form.onsubmit = async (event) => {
+  $("#composeGmail").onclick = () => {
+    if (form.reportValidity()) prepare($("#composeGmail"));
+  };
+  form.onsubmit = (event) => {
     event.preventDefault();
+    prepare(event.submitter);
+  };
+  async function prepare(button) {
     if ($("#save").disabled) {
       status.textContent = $("#status").textContent || "Controlla i versi prima dell’invio.";
       return;
     }
     const { subject, body } = message();
-    if (event.submitter === $("#webmail")) {
+    if (button === $("#composeGmail")) {
+      const url = new URL("https://mail.google.com/mail/");
+      url.search = new URLSearchParams({ view: "cm", fs: "1", to: recipient, su: subject, body });
+      window.open(url.href, "_blank", "noopener,noreferrer");
+      status.textContent = "Se Gmail non si apre, usa la bozza email o copia il modello.";
+      return;
+    }
+    if (button === $("#webmail")) {
       update();
       try {
         await navigator.clipboard.writeText(preview.value);

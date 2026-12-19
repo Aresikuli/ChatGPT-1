@@ -1656,7 +1656,7 @@ article {
 #delivery input, #delivery textarea {
   font: 16px/1.5 Manrope, sans-serif;
 }
-#delivery #draft {
+#delivery #composeGmail {
   color: white;
   background: var(--red);
 }
